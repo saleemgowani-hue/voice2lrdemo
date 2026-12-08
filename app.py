@@ -700,7 +700,8 @@ MIME = {"wav": "audio/wav", "mp3": "audio/mp3", "m4a": "audio/aac", "aac": "audi
 def do_fill():
     ss = st.session_state
     text = ss.get("spoken", "").strip()
-    up, mic = ss.get("upl"), ss.get("mic")
+    _w = ss.get("wid", 0)
+    up, mic = ss.get(f"upl_{_w}"), ss.get(f"mic_{_w}")
     src = up or mic
     try:
         if DEMO:
@@ -775,6 +776,7 @@ def dl_cb(d, *wa):
 
 def edit_lr_cb(d):
     ss = st.session_state
+    ss["wid"] = ss.get("wid", 0) + 1; ss["spoken"] = ""; ss["last_audio"] = None   # purani audio saaf
     for k in KEYS:
         ss["f_" + k] = str(d.get(k, "") or "")
     items = d.get("items") or []
@@ -807,6 +809,7 @@ def reset_form():
     st.session_state["f_wunit"] = "KG"; st.session_state["f_cunit"] = "KG"
     st.session_state["spoken"] = ""
     st.session_state["last_audio"] = None
+    st.session_state["wid"] = st.session_state.get("wid", 0) + 1   # naye key se mic/upload ki purani audio saaf
 
 # ---------- QR viewer: QR scan karne par LR khulta hai ----------
 if "lr" in st.query_params:
@@ -841,9 +844,9 @@ page = st.radio("Menu", ["Naya LR", "Saved LR", "Company Details"], horizontal=T
 if page == "Naya LR":
     if st.session_state.get("edit_lr"):
         st.info(f"✏️ Edit mode: LR {st.session_state['edit_lr']} - badlav karke PDF download karein, LR apne aap update ho jaayega.")
-    st.audio_input("🎤 Mic dabake bolein, phir rok dein", key="mic")
+    st.audio_input("🎤 Mic dabake bolein, phir rok dein", key=f"mic_{st.session_state.get('wid', 0)}")
     st.file_uploader("📁 Ya voice file upload karein (WhatsApp voice note, mp3, m4a, wav, ogg, opus)",
-                     type=["wav", "mp3", "m4a", "aac", "ogg", "opus", "oga", "flac"], key="upl")
+                     type=["wav", "mp3", "m4a", "aac", "ogg", "opus", "oga", "flac"], key=f"upl_{st.session_state.get('wid', 0)}")
     st.text_area("Ya yahan type karein / bola hua text edit karein", key="spoken", height=80)
     st.button("🤖 Form bharein", type="primary", use_container_width=True, on_click=do_fill)
     if "msg" in st.session_state:
