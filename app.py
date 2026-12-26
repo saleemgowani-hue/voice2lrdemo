@@ -915,8 +915,9 @@ def make_pdf(d):
                 (747, 828, "Balance", f"{total - adv:g}" if (total or adv) else ""), (828, 880, "Total", f"{total:g}" if total else "")]
         for y1, y2, lab, val in rows:
             L(812, y2, 1122, y2) if y2 < 880 else None
-            T(820, (y1 + y2) / 2 + 5, lab, 10)
-            T(1074, (y1 + y2) / 2 + 6, val, 12, "Helvetica-Bold", INK, "r", maxw=130)
+            big = lab == "Total"   # Total wali line bada aur bold
+            T(818, (y1 + y2) / 2 + (9 if big else 5), lab, 22 if big else 10, "Helvetica-Bold" if big else "Helvetica")
+            T(1074, (y1 + y2) / 2 + (9 if big else 6), val, 22 if big else 12, "Helvetica-Bold", INK, "r", maxw=130)
         # body values (multiple items)
         items = d.get("items")
         if items is None:
@@ -966,9 +967,14 @@ def make_pdf(d):
         # PO No. box: Invoice + Value dono box jitna ooncha (pehle se double), number beech mein
         T(336, 936, "PO No.", 9.5); R(395, 892, 700, 970)
         po_ = re.sub(r"\s+", " ", str(d.get("po_no", "") or "")).strip()
-        po_l = simpleSplit(po_, "Helvetica-Bold", 12 * K, 289 * K)[:2] if po_ else []
+        # PO number bada: ek line mein 24 tak, lamba ho to 2 line mein 17
+        po_sz = 24
+        po_l = [po_] if po_ else []
+        if po_ and stringWidth(po_, "Helvetica-Bold", po_sz * K) > 289 * K:
+            po_sz = 17
+            po_l = simpleSplit(po_, "Helvetica-Bold", po_sz * K, 289 * K)[:2]
         for i_, ln_ in enumerate(po_l):
-            T(403, (936 if len(po_l) == 1 else 925 + 22 * i_), ln_, 12, "Helvetica-Bold", INK, maxw=289)
+            T(403, (941 if len(po_l) == 1 else 924 + 27 * i_), ln_, po_sz, "Helvetica-Bold", INK, maxw=289)
         try:    # QR code (LR details) - signature ke baad daayein kone mein
             mat = qr_matrix(lr_qr_payload(d)); nq = len(mat); qs = 108.0; cq = qs / nq; qx, qy = 1030, 893
             c.setFillColorRGB(0, 0, 0)
@@ -1828,7 +1834,7 @@ def make_bill_pdf(d, b):
         BAND(aw_top, tx_top); L(X0, aw_top, X1, aw_top)
         KV(X0 + 6, aw_top + 10, "Amount Chargeable (in words)", amount_words(grand), X1 - X0 - 60, 7.5)
         T(X1 - 6, aw_top + 10, "E. & O.E", 7.3, "Helvetica-BoldOblique", "r")
-        tot_b, tot_t = aw_top, aw_top - 16
+        tot_b, tot_t = aw_top, aw_top - 24   # Total line oonchi (bada font)
 
         # ---------- items ----------
         CX = [X0, 38, 84, 336, 384, 436, 500, X1]
@@ -1864,14 +1870,14 @@ def make_bill_pdf(d, b):
         L(X0, tot_t, X1, tot_t)
         for xv in CX[1:-1]:
             L(xv, y4, xv, tot_b)
-        T(CX[3] - 6, tot_t + 11, "Total", 8, B, "r", col=NAVY)
-        T((CX[4] + CX[5]) / 2, tot_t + 11, qty_total(blines) if len(blines) > 1 else b.get("qty"), 8, B, "c", maxw=CX[5] - CX[4] - 4)
-        gs = inr(grand); gsz = 9.5
+        T(CX[3] - 6, tot_t + 17.5, "TOTAL", 14, B, "r", col=NAVY)
+        T((CX[4] + CX[5]) / 2, tot_t + 16.5, qty_total(blines) if len(blines) > 1 else b.get("qty"), 10, B, "c", maxw=CX[5] - CX[4] - 4)
+        gs = inr(grand); gsz = 13.5
         while stringWidth(gs, B, gsz) + gsz + 8 > X1 - CX[6] - 6 and gsz > 6:
             gsz -= 0.5
         gw = stringWidth(gs, B, gsz)
-        T(X1 - 5, tot_t + 11.5, gs, gsz, B, "r")
-        _rupee(c, X1 - 5 - gw - gsz, Y(tot_t + 11.5), gsz - 1)
+        T(X1 - 5, tot_t + 17, gs, gsz, B, "r")
+        _rupee(c, X1 - 5 - gw - gsz, Y(tot_t + 17), gsz - 1)
 
         # bahar ka border
         c.setStrokeColorRGB(*LINE); c.setLineWidth(1.0); c.rect(X0, Y(FOOT), X1 - X0, FOOT - 38)
