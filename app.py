@@ -3149,7 +3149,7 @@ st.success("🎤 **Mic on karke aise bolein:**\n\n"
            "\"LR date आज की, consignor राम ट्रेडर्स, consignee श्याम स्टील, रायपुर से नागपुर, गाड़ी नंबर CG04 AB 1234, "
            "दो wooden box copper rod, वज़न पाँच सौ किलो, freight बारह सौ, TBB\"\n\n"
            "Phir **Form bharein** dabayein. Aap type bhi kar sakte hain ya apni marzi se kuch bhi bol sakte hain.")
-st.title("🚚 Bolkar LR Bharein")
+st.title("🎤 बोलकर या फॉर्म भरकर LR बनाएं")
 st.info(f"🧪 DEMO version - {DEMO_CONTACT}. Poora software ke liye call karein. Demo mein PDF par DEMO watermark aata hai; sirf {DEMO_MAX_LR} LR, {DEMO_MAX_BILL} bill save aur {DEMO_MAX_FILL} baar voice/AI se form bhar sakte hain. Aapka data sirf aapke session mein rehta hai.")
 st.caption(cfg("COMPANY_NAME"))
 # ---------- 💾 Backup / Restore (saara data ek file mein; password kabhi file mein nahi jaata) ----------
