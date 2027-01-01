@@ -3130,6 +3130,19 @@ st.success("🎤 **Mic on karke aise bolein:**\n\n"
            "दो wooden box copper rod, वज़न पाँच सौ किलो, freight बारह सौ, TBB\"\n\n"
            "Phir **Form bharein** dabayein. Aap type bhi kar sakte hain ya apni marzi se kuch bhi bol sakte hain.")
 st.title("🎤 बोलकर या फॉर्म भरकर LR बनाएं")
+with st.expander("📲 Mobile par icon banayein – baar baar WhatsApp mein link na dhoondhein"):
+    st.markdown(
+        "Ek baar ye kar lein, phir mobile ki screen par software ka **icon** ban jayega. Us par tap karte hi software seedha khulega.\n\n"
+        "**Android (Chrome):**\n"
+        "1. Ye software **Chrome** mein kholein (WhatsApp ke andar khula ho to upar ⋮ dabakar **Open in Chrome** chunein).\n"
+        "2. Chrome mein upar daayein **⋮ (teen dot)** dabayein.\n"
+        "3. **Add to Home screen** (ya *Home screen par jodein*) dabayein, naam rakhein, phir **Add**.\n\n"
+        "**iPhone (Safari):**\n"
+        "1. Ye software **Safari** mein kholein.\n"
+        "2. Neeche **Share ⬆️** button dabayein.\n"
+        "3. **Add to Home Screen** chunkar **Add** dabayein.\n\n"
+        "💡 Computer par: Chrome mein upar address bar ke paas ⭐ dabakar bookmark kar lein, ya ⋮ → *Cast, save and share* → **Install page as app**."
+    )
 st.info(f"🧪 DEMO version - {DEMO_CONTACT}. Poora software ke liye call karein. Demo mein PDF par DEMO watermark aata hai; sirf {DEMO_MAX_LR} LR, {DEMO_MAX_BILL} bill save aur {DEMO_MAX_FILL} baar voice/AI se form bhar sakte hain. Aapka data sirf aapke session mein rehta hai.")
 st.caption(cfg("COMPANY_NAME"))
 # ---------- 💾 Backup / Restore (saara data ek file mein; password kabhi file mein nahi jaata) ----------
